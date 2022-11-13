@@ -28,3 +28,15 @@ Each item in the game is assigned a script that inherits from one of the two **I
 3. Be sure to give the player a RigidBody, which is needed to trigger the collision with GameObjects (the rigid body can be kinematic, static or dynamic, it does not matter)
 
 ### Creating an item
+1. Right-click in the **Project** view, go to **Create** -> **Items**, and select the type of item you want to create, either a **Consumable** or a **Weapon**.
+<img src="https://i.imgur.com/R57CKR0.png" width="30%" /><br />
+2. Give the item its metadata (name, description, if stackable and an icon which is a Sprite)  
+![image](https://user-images.githubusercontent.com/26287270/201550354-e4280983-2537-4609-bab8-ca57c10f83f1.png)  
+Ignore the **Prefab** field for now.
+3. Then, create a new Prefab, add to it a Sprite Renderer component
+4. Create a new Script for your Prefab, and called it whatever you want
+5. In the newly created script, remove the inheritance from **MonoBehaviour**, and inherit from the **WeaponItem** or **ConsumableItem** class. These two abstract classes already inherit from MonoBehaviour.  
+![image](https://user-images.githubusercontent.com/26287270/201550549-ca693338-2cc7-4733-816b-80830093dd24.png)  
+6. If you are using **ConsumableItem**, be sure to implement the **Consume** method. This method will be called automatically when the player consumes the item from the inventory. As such, you do not need to do anything other than write your own logic for the **Consume()** method.
+7. Done!
+
